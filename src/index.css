@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: black;
+  overflow-x: hidden;
+  font-family: sans-serif;
+}
+
+/* CURSOR GLOW */
+body::before {
+  content: "";
+
+  position: fixed;
+
+  width: 300px;
+  height: 300px;
+
+  left: var(--cursor-x);
+  top: var(--cursor-y);
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.12),
+    transparent 70%
+  );
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+  body::before {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* SCANLINE EFFECT */
+.scanline::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  background: linear-gradient(
+    transparent 50%,
+    rgba(0, 255, 255, 0.03) 50%
+  );
+
+  background-size: 100% 4px;
+
+  pointer-events: none;
+
+  z-index: 999;
+}
+
+/* GLOW */
+.glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow:
+      0 0 10px rgba(34, 211, 238, 0.2),
+      0 0 20px rgba(34, 211, 238, 0.2);
+  }
+
+  to {
+    box-shadow:
+      0 0 20px rgba(34, 211, 238, 0.6),
+      0 0 40px rgba(34, 211, 238, 0.4);
+  }
+}
+
+/* FLOAT */
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* FADE */
+.fadeIn {
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: black;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.4);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.7);
+}
+
+/* SELECTION */
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: white;
+}
+
+/* MOBILE FIXES */
+@media (max-width: 640px) {
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  section {
+    overflow-x: hidden;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
